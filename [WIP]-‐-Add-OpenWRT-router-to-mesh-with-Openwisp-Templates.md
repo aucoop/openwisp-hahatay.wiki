@@ -7,7 +7,14 @@ xxx
 
 ## Configuración de un router mesh en la red de Hahatay con OpenWisp
 
-1. Instalación de Luci.
+1. Instalar Luci en el router OpenWRT. Si el router tiene una versión OpenWRT estable, Luci se instala por defecto. 
+Si es una version SNAPSHOT debe ser instalada:
+opkg update
+opkg luci
+opkg update 
+opkg luci-ssl
+
+
 Asegúrate de tener Luci instalado; si no lo está, puedes hacerlo ejecutando el siguiente comando en caso de que sea necesario (luci + luci-ssl). En versiones estables, generalmente ya vienen pre instaladas por defecto.
 
 2. Instalación de OpenWisp
