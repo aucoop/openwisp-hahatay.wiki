@@ -9,10 +9,12 @@ xxx
 
 1. Instalar Luci en el router OpenWRT. Si el router tiene una versión OpenWRT estable, Luci se instala por defecto. 
 Si es una version SNAPSHOT debe ser instalada:
-opkg update
-opkg luci
-opkg update 
-opkg luci-ssl
+   ```sh
+   opkg update
+   opkg luci
+   opkg update 
+   opkg luci-ssl
+   ```
 
 
 Asegúrate de tener Luci instalado; si no lo está, puedes hacerlo ejecutando el siguiente comando en caso de que sea necesario (luci + luci-ssl). En versiones estables, generalmente ya vienen pre instaladas por defecto.
@@ -26,12 +28,14 @@ Instala OpenWisp en el router utilizando el siguiente comando con opkg. Asegúra
 
 3. Install `wpad-mesh-openssL` para permitir encriptado de las redes mesh y eliminar todo los paquetes wpad que haya instalados en el router
 
-4. Añadir en `/etc/hosts` la direccion IP del controlador OpenWisp y su hostname.
+
+5. Añadir en `/etc/resolv.conf` las direcciones IPs de los DNSs para que pueda resolver el hostname de Openwisp:
 
    ```sh
-   192.168.10.175 openwisp.intranet-hahatay.org
+   nameserver 192.168.10.4
+   nameserver 192.168.10.5
    ```
-5. Añadir el hostname con la dir ip de openwisp en /etc/hosts
+
 6. Conectar routerWRT  mediante WAN a la LAN de la red interna de hahatay
 7. Configurar `/etc/config/openwisp` y hacer restart. (10.175)
    1. Aquí se tienen que relleanar: _url_, _share secret_, `verify_ssl`, `management_interface`.
